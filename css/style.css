@@ -752,13 +752,13 @@ input[type="number"] {
 .navbar .animate,
 #menu-icon .animate,
 .home.show-animate .animate {
-    animation: showRight 1s ease forwards;
-    animation-delay: calc(0.3s * var(--i));
+    animation: showRight 0.5s ease forwards;
+    animation-delay: calc(0.08s * var(--i));
 }
 
 .animate.scroll {
-    transition: 1s ease;
-    transition-delay: calc(0.3s / var(--i));
+    transition: 0.5s ease;
+    transition-delay: 0s;
     animation: none;
 }
 
@@ -776,8 +776,15 @@ section:nth-child(odd) .animate.scroll,
 .skills.show-animate .animate.scroll,
 .contact.show-animate .animate.scroll,
 .footer.show-animate .animate.scroll {
-    transition-delay: calc(0.3s * var(--i));
+    transition-delay: calc(0.05s * var(--i));
     width: 0;
+}
+
+/* visitors who turn off animations in their device settings see everything at once */
+@media (prefers-reduced-motion: reduce) {
+    .animate {
+        display: none;
+    }
 }
 
 /*---------------------------------------------------------------------Breakpoints---------------------------------------------------------------------*/

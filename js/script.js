@@ -26,39 +26,42 @@ let sections = document.querySelectorAll("section")
 let navLinks = document.querySelectorAll("header nav a")
 
 window.onscroll = () => {
+    let top = window.scrollY
+
     sections.forEach(section => {
-        let top = window.scrollY
         let offset = section.offsetTop - 80
         let height = section.offsetHeight
         let id = section.getAttribute("id")
 
+        //active navbar link for the section at the top of the screen
         if (top >= offset && top < offset + height) {
-            //active navbar links
-            navLinks.forEach(link => {
-                link.classList.remove("active")
-                document.querySelector("header nav a[href*=" + id + "]").classList.add("active")
-            })
-            //active sections for animation on scroll
-            section.classList.add("show-animate")
+            navLinks.forEach(link => link.classList.remove("active"))
+            document.querySelector("header nav a[href*=" + id + "]").classList.add("active")
         }
-        //if want to use animation that repeats on scroll use this
-        else {
-            section.classList.remove("show-animate")
+
+        //reveal a section as soon as it comes into view, and keep it visible
+        if (section.offsetTop < top + window.innerHeight * 0.85) {
+            section.classList.add("show-animate")
         }
     })
 
     // sticky header
     let header = document.querySelector("header")
-    header.classList.toggle("sticky", window.scrollY > 100)
+    header.classList.toggle("sticky", top > 100)
 
     // remove toggle icon and navbar when click navbar links (scroll)
     menuIcon.classList.remove("bx-x")
     navbar.classList.remove("active")
-    
-    //animation footer on scroll
+
+    //reveal footer once it comes into view
     let footer = document.querySelector("footer")
-    footer.classList.toggle("show-animate", this.innerHeight + this.scrollY >= document.scrollingElement.scrollHeight)
+    if (footer.offsetTop < top + window.innerHeight) {
+        footer.classList.add("show-animate")
+    }
 }
+
+//reveal whatever is already on screen when the page loads
+window.onscroll()
 
 //EmailJS function to send the message via email
 function sendEmail(form) {
