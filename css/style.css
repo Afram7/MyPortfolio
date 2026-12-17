@@ -13,12 +13,12 @@
 
 :root {
     --bg-color: #F3F2F0;
-    --second-bg-color: #009ad6;
-    --text-color: #000000;
-    --navbar-color: #000288;
-    --navbar-text-color: #000000;
+    --second-bg-color: #CFDAEC;
+    --text-color: #111827;
+    --navbar-color: #0B1F3A;
+    --navbar-text-color: #111827;
     --navbar-second-text-color: #F3F2F0;
-    --main-color: #b30071;
+    --main-color: #1A55B0;
 }
 
 html {
@@ -172,6 +172,18 @@ section {
     height: 5rem;
 }
 
+.btn-box.downloads {
+    width: auto;
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1rem 2rem;
+}
+
+.btn-box.downloads .btn {
+    height: 5rem;
+}
+
 .btn-container {
     display: flex;
     flex-direction: column;
@@ -191,6 +203,8 @@ section {
     font-size: 1.8rem;
     font-weight: 600;
     letter-spacing: 0.1rem;
+    text-align: center;
+    line-height: 1.1;
     color: var(--bg-color);
     z-index: 1;
     overflow: hidden;
@@ -357,6 +371,10 @@ span {
     font-size: 2.6rem;
 }
 
+.about-content p a {
+    color: var(--main-color);
+}
+
 .about-content p {
     position: relative;
     font-size: 1.6rem;
@@ -460,6 +478,10 @@ span {
     font-size: 2rem;
 }
 
+.education-content .content a {
+    color: var(--main-color);
+}
+
 .education-content .content p {
     font-size: 1.6rem;
     padding-top: 0.5rem;
@@ -525,125 +547,34 @@ span {
     width: 100%;
 }
 
-.skills-content .progress {
+.skills-content .skill-level {
     padding: 1rem 0;
 }
 
-.skills-content .progress h3 {
+.skills-content .skill-level h3 {
     font-size: 1.7rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+}
+
+.skills-content .skill-tags {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
-.skills-content .progress h3 span {
-    color: var(--text-color);
-}
-
-.skills-content .progress .bar {
-    height: 2.5rem;
-    border-radius: 0.6rem;
+.skills-content .skill-tags span {
+    font-size: 1.5rem;
+    padding: 0.6rem 1.4rem;
+    background: #ffffff;
     border: 0.2rem solid var(--main-color);
-    padding: 0.5rem;
-    margin: 1rem 0;
+    border-radius: 0.6rem;
+    transition: 0.3s;
 }
 
-.skills-content .progress .bar span {
-    display: block;
-    height: 100%;
-    border-radius: 0.3rem;
+.skills-content .skill-tags span:hover {
     background: var(--main-color);
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(1) .bar span {
-    width: 80%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(2) .bar span {
-    width: 80%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(3) .bar span {
-    width: 80%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(4) .bar span {
-    width: 80%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(5) .bar span {
-    width: 75%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(6) .bar span {
-    width: 50%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(7) .bar span {
-    width: 50%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(8) .bar span {
-    width: 50%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(9) .bar span {
-    width: 50%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(10) .bar span {
-    width: 50%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(11) .bar span {
-    width: 40%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(12) .bar span {
-    width: 40%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(13) .bar span {
-    width: 30%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(14) .bar span {
-    width: 20%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(15) .bar span {
-    width: 10%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(1) .bar span {
-    width: 90%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(2) .bar span {
-    width: 90%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(3) .bar span {
-    width: 80%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(4) .bar span {
-    width: 75%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(5) .bar span {
-    width: 70%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(6) .bar span {
-    width: 50%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(7) .bar span {
-    width: 50%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(8) .bar span {
-    width: 50%;
+    color: var(--bg-color);
 }
 
 /*---------------------------------------------------------------------Contact---------------------------------------------------------------------*/
@@ -995,8 +926,16 @@ section:nth-child(odd) .animate.scroll,
     }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 440px) { /* widest current iPhone (Pro Max) */
     .home {
+        justify-content: center;
+    }
+
+    .btn-container {
+        align-items: center;
+    }
+
+    .btn-box.downloads {
         justify-content: center;
     }
 
@@ -1009,6 +948,23 @@ section:nth-child(odd) .animate.scroll,
 
     .home-content h1 {
         font-size: 5rem;
+    }
+}
+
+/* short screens, e.g. a phone turned sideways: stack the social icons under the buttons */
+@media (max-height: 500px) and (orientation: landscape) {
+    .home {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 10rem;
+        padding-bottom: 4rem;
+    }
+
+    .home-sci {
+        position: relative;
+        bottom: auto;
+        margin-top: 3rem;
     }
 }
 

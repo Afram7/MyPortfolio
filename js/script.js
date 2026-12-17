@@ -1,6 +1,6 @@
 const MAX_NAME_LENGTH = 50
 const MAX_EMAIL_LENGTH = 100
-const MAX_PHONE_NUMBER_LENGTH = 15
+const MAX_PHONE_NUMBER_LENGTH = 20
 const MAX_SUBJECT_LENGTH = 50
 const MAX_MESSAGE_LENGTH = 5000
 
@@ -87,7 +87,8 @@ document.getElementById("name").addEventListener("input", function(e) {
 })
 
 document.getElementById("name").addEventListener("input", function (e) {
-    e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, "");
+    // allow letters from any language (å, ä, ö, é...), spaces, hyphens and apostrophes
+    e.target.value = e.target.value.replace(/[^\p{L}\s'-]/gu, "");
 });
 
 document.getElementById("email").addEventListener("input", function(e) {
@@ -97,14 +98,10 @@ document.getElementById("email").addEventListener("input", function(e) {
 })
 
 document.getElementById("phone-number").addEventListener("input", function(e) {
+    // allow only phone characters: digits, +, spaces, dashes and brackets
+    this.value = this.value.replace(/[^0-9+\-\s()]/g, "")
     if (this.value.length > MAX_PHONE_NUMBER_LENGTH) {
         this.value = this.value.slice(0, MAX_PHONE_NUMBER_LENGTH)
-    }
-})
-
-document.getElementById("phone-number").addEventListener("keydown", function(e) {
-    if (e.key === "e" || e.key === "E" || e.key === "+" || e.key === "-" || e.key === "." || e.key === ",") {
-        e.preventDefault()
     }
 })
 
@@ -138,7 +135,7 @@ function isValidInformation(params) {
     }
 
     if (params.phoneNumber.trim().length < MIN_PHONE_NUMBER_LENGTH || params.phoneNumber.trim() === "") {
-        alert("Phone number must be between " + MIN_PHONE_NUMBER_LENGTH + " and " + MAX_PHONE_NUMBER_LENGTH + " digits long.")
+        alert("Phone number must be between " + MIN_PHONE_NUMBER_LENGTH + " and " + MAX_PHONE_NUMBER_LENGTH + " characters long.")
         return false
     }
 
